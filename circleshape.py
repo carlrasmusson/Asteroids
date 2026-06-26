@@ -22,3 +22,11 @@ class CircleShape(pygame.sprite.Sprite):
     def update(self, dt: float) -> None:
         # must override
         pass
+
+    def collides_with(self, other) -> bool:
+        r_r = self.radius + other.radius
+
+        if self.position.distance_to(other.position) <= r_r:
+            return True
+        else:
+            return False
